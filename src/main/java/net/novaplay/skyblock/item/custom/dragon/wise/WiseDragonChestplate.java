@@ -1,0 +1,112 @@
+/*
+ * Copyright 2024 Ragnok123
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package net.novaplay.skyblock.item.custom.dragon.wise;
+
+import cn.nukkit.item.Item;
+import net.novaplay.skyblock.game.GameRarity;
+import net.novaplay.skyblock.game.booster.StatsBooster;
+import net.novaplay.skyblock.game.stats.GameStats;
+import net.novaplay.skyblock.item.ItemType;
+import net.novaplay.skyblock.item.ability.IAbility;
+import net.novaplay.skyblock.item.custom.dragon.DragonArmor;
+import net.novaplay.skyblock.item.registry.AbstractGameItem;
+import net.novaplay.skyblock.item.registry.set.PieceItem;
+import net.novaplay.skyblock.registry.GameItemRegistry;
+import net.novaplay.skyblock.registry.ItemAbilityRegistry;
+import net.novaplay.skyblock.util.Color;
+
+public class WiseDragonChestplate extends AbstractGameItem implements DragonArmor {
+
+    @Override
+    public String getDisplayName() {
+        return "Wise Dragon Chestplate";
+    }
+
+    @Override
+    public GameRarity getRarity() {
+        return GameRarity.LEGENDARY;
+    }
+
+    @Override
+    public ItemType getItemType() {
+        return ItemType.CHESTPLATE;
+    }
+
+    @Override
+    public int getId() {
+        return Item.LEATHER_TUNIC;
+    }
+
+    @Override
+    public int getDamage() {
+        return 0;
+    }
+
+    @Override
+    public boolean isModifiable() {
+        return true;
+    }
+
+    @Override
+    public Color getColor() {
+        return new Color(41, 240, 233);
+    }
+
+    @Override
+    public IAbility getAbility() {
+        return ItemAbilityRegistry.WISE_BLOOD;
+    }
+
+    @Override
+    public Type getType() {
+        return Type.WISE;
+    }
+
+    @Override
+    public PieceItem getHelmet() {
+        return (PieceItem) GameItemRegistry.WISE_DRAGON_HELMET;
+    }
+
+    @Override
+    public PieceItem getChestplate() {
+        return (PieceItem) GameItemRegistry.WISE_DRAGON_CHESTPLATE;
+    }
+
+    @Override
+    public PieceItem getLeggings() {
+        return (PieceItem) GameItemRegistry.WISE_DRAGON_LEGGINGS;
+    }
+
+    @Override
+    public PieceItem getBoots() {
+        return (PieceItem) GameItemRegistry.WISE_DRAGON_BOOTS;
+    }
+
+    @Override
+    public int getStackSize() {
+        return 1;
+    }
+
+    @Override
+    public StatsBooster getStatsBooster() {
+        return StatsBooster.create().
+                put(GameStats.HEALTH, 120).
+                put(GameStats.DEFENSE, 160).
+                put(GameStats.INTELLIGENCE, 75);
+    }
+
+}

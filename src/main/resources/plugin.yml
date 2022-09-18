@@ -1,0 +1,7 @@
+name: SkyBlockPlugin
+version: "1.0.0"
+api: ["1.0.7"]
+author: Ragnok123
+main: net.novaplay.skyblock.SkyBlockPlugin
+depend:
+  - Heads
